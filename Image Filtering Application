@@ -1,0 +1,167 @@
+import cv2
+import os
+
+print("======================================")
+print("       IMAGE FILTERING APPLICATION")
+print("======================================")
+
+image_path = input("Enter image path: ")
+
+if not os.path.exists(image_path):
+    print("Image not found!")
+    exit()
+
+image = cv2.imread(image_path)
+
+if image is None:
+    print("Unable to read image!")
+    exit()
+
+while True:
+
+    print("\n----------- MENU -----------")
+    print("1. Display Original Image")
+    print("2. Convert to Grayscale")
+    print("3. Gaussian Blur")
+    print("4. Median Blur")
+    print("5. Bilateral Filter")
+    print("6. Edge Detection")
+    print("7. Save Gaussian Image")
+    print("8. Save Median Image")
+    print("9. Save Bilateral Image")
+    print("10. Exit")
+
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+
+        cv2.imshow(
+            "Original Image",
+            image
+        )
+
+    elif choice == 2:
+
+        gray = cv2.cvtColor(
+            image,
+            cv2.COLOR_BGR2GRAY
+        )
+
+        cv2.imshow(
+            "Grayscale Image",
+            gray
+        )
+
+    elif choice == 3:
+
+        gaussian = cv2.GaussianBlur(
+            image,
+            (7, 7),
+            0
+        )
+
+        cv2.imshow(
+            "Gaussian Blur",
+            gaussian
+        )
+
+    elif choice == 4:
+
+        median = cv2.medianBlur(
+            image,
+            5
+        )
+
+        cv2.imshow(
+            "Median Blur",
+            median
+        )
+
+    elif choice == 5:
+
+        bilateral = cv2.bilateralFilter(
+            image,
+            9,
+            75,
+            75
+        )
+
+        cv2.imshow(
+            "Bilateral Filter",
+            bilateral
+        )
+
+    elif choice == 6:
+
+        gray = cv2.cvtColor(
+            image,
+            cv2.COLOR_BGR2GRAY
+        )
+
+        edges = cv2.Canny(
+            gray,
+            100,
+            200
+        )
+
+        cv2.imshow(
+            "Edge Detection",
+            edges
+        )
+
+    elif choice == 7:
+
+        gaussian = cv2.GaussianBlur(
+            image,
+            (7, 7),
+            0
+        )
+
+        cv2.imwrite(
+            "gaussian_output.jpg",
+            gaussian
+        )
+
+        print("Gaussian image saved!")
+
+    elif choice == 8:
+
+        median = cv2.medianBlur(
+            image,
+            5
+        )
+
+        cv2.imwrite(
+            "median_output.jpg",
+            median
+        )
+
+        print("Median image saved!")
+
+    elif choice == 9:
+
+        bilateral = cv2.bilateralFilter(
+            image,
+            9,
+            75,
+            75
+        )
+
+        cv2.imwrite(
+            "bilateral_output.jpg",
+            bilateral
+        )
+
+        print("Bilateral image saved!")
+
+    elif choice == 10:
+
+        print("Application closed.")
+        break
+
+    else:
+
+        print("Invalid choice!")
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
